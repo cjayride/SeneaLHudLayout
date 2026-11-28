@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.81
+
+- **SeneaL Rebirth and Prestige confirm copy.** Yes/No dialogs spell out what changes (refund active skills, keep talents/prestige, etc.) and list configured costs from Skills Reworked server cfg. Prestige dialog includes the next rank and Fader trophy cost.
+- **Config:** `[Skills] ShowRebirthCostInDialog` (default **on**). Optional `ShowRebirthCost` beside the Rebirth button defaults **off** so it does not overlap the Prestige row.
+
 ## 1.5.80
 
 - **Rebirth cost on SeneaL skills window.** With Skills Reworked + SeneaL UI’s skills panel, shows `Cost: …` to the **right** of the Rebirth button (same style as Talent Pace under the vanilla button). Hidden when the button says **Reset**. Pluralizes level count (`2 Levels`). Stays on **one line** (auto-shrinks font if the panel is tight) with inset from the dialog edge. Confirm popup text is unchanged; failed rebirth/prestige still surfaces on the dialog and in chat.

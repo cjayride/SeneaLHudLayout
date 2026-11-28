@@ -9,7 +9,7 @@ using UnityEngine;
 namespace SeneaLHudLayout
 {
     /// <summary>
-    /// SkillsReworked rebirth cost to the right of the Rebirth button on SeneaL UI's skills window.
+    /// Rebirth cost on SeneaL skills window: optional beside button; default confirm dialog only.
     /// Talent Pace covers the vanilla SkillsReworked window.
     /// </summary>
     static class SeneaLRebirthCostHint
@@ -70,10 +70,17 @@ namespace SeneaLHudLayout
             }
 
             harmony.Patch(layout, postfix: new HarmonyMethod(typeof(SeneaLRebirthCostHint), nameof(AfterLayoutButtons)));
+
+            MethodInfo ask = AccessTools.Method(_skillsViewType, "Ask", new[] { typeof(string), typeof(string), typeof(string), typeof(Action) });
+            if (ask != null)
+            {
+                harmony.Patch(ask, prefix: new HarmonyMethod(typeof(SeneaLRebirthCostHint), nameof(AskPrefix)));
+            }
+
             if (!_loggedHook)
             {
                 _loggedHook = true;
-                Debug.Log("[SeneaL HUD Layout] Rebirth cost hint: hooked " + layout.DeclaringType.FullName + "." + layout.Name);
+                Debug.Log("[SeneaL HUD Layout] Rebirth cost hint: hooked " + layout.DeclaringType.FullName);
             }
         }
 
@@ -120,10 +127,110 @@ namespace SeneaLHudLayout
             return _resetButton != null && _goldRoot != null;
         }
 
+        static bool ShowRebirthCostInDialog()
+        {
+            return SeneaLHudLayoutPlugin.ShowRebirthCostInDialog == null || SeneaLHudLayoutPlugin.ShowRebirthCostInDialog.Value;
+        }
+
+        static void AskPrefix(ref string body, string title)
+        {
+            if (Localization.instance == null || string.IsNullOrEmpty(title))
+            {
+                return;
+            }
+
+            string prestigeTitle = Localization.instance.Localize("$m2_sr_btn_prestige");
+            if (!string.IsNullOrEmpty(prestigeTitle) && string.Equals(title, prestigeTitle, StringComparison.Ordinal))
+            {
+                Player player = Player.m_localPlayer;
+                if (player == null)
+                {
+                    return;
+                }
+
+                int nextRank = TryGetPrestigeRank(player) + 1;
+                body = SkillsConfirmMessages.PrestigeBody(nextRank);
+                return;
+            }
+
+            string rebirthTitle = Localization.instance.Localize("$m2_sr_btn_rebirth");
+            if (!string.IsNullOrEmpty(rebirthTitle) && string.Equals(title, rebirthTitle, StringComparison.Ordinal))
+            {
+                if (ShowRebirthCostInDialog())
+                {
+                    EnsureTypes();
+                    TryGetRebirthCosts(out int levelLoss, out int coinCost);
+                    body = SkillsConfirmMessages.RebirthBody(levelLoss, coinCost);
+                }
+
+                return;
+            }
+        }
+
+        static void TryGetRebirthCosts(out int levelLoss, out int coinCost)
+        {
+            levelLoss = 0;
+            coinCost = 0;
+            if (_rebirthCostEnabled == null)
+            {
+                return;
+            }
+
+            if (!(_rebirthCostEnabled.GetValue(null, null) is bool enabled) || !enabled)
+            {
+                return;
+            }
+
+            string modeName = _rebirthCostMode.GetValue(null, null)?.ToString() ?? string.Empty;
+            bool useLevel = modeName == "LevelOnly" || modeName == "Both";
+            bool useItem = modeName == "ItemOnly" || modeName == "Both";
+
+            if (useLevel)
+            {
+                levelLoss = _rebirthLevelLoss.GetValue(null, null) is int levels ? levels : 0;
+            }
+
+            if (useItem)
+            {
+                string itemPrefab = _rebirthItemName.GetValue(null, null) as string;
+                int itemAmount = _rebirthItemAmount.GetValue(null, null) is int amount ? amount : 0;
+                if (itemAmount > 0 && string.Equals(itemPrefab, "Coins", StringComparison.OrdinalIgnoreCase))
+                {
+                    coinCost = itemAmount;
+                }
+            }
+        }
+
+        static int TryGetPrestigeRank(Player player)
+        {
+            try
+            {
+                Type api = ModTypes.Find("SkillsReworked", "SkillsReworked.Api.SkillsReworkedApi");
+                if (api == null)
+                {
+                    return 0;
+                }
+
+                MethodInfo getPrestige = AccessTools.Method(api, "GetPrestigeLevel", new[] { typeof(Player) });
+                if (getPrestige == null)
+                {
+                    return 0;
+                }
+
+                object value = getPrestige.Invoke(null, new object[] { player });
+                return value is int rank ? Mathf.Max(0, rank) : 0;
+            }
+            catch (Exception)
+            {
+                return 0;
+            }
+        }
+
         static void AfterLayoutButtons(object __instance)
         {
             if (!ShowRebirthCostEnabled() || __instance == null || !EnsureTypes())
             {
+                HideLabel();
                 return;
             }
 
@@ -356,6 +463,35 @@ namespace SeneaLHudLayout
             }
 
             return "Cost: " + parts;
+        }
+
+        static string FormatDialogCost(string oneLine)
+        {
+            if (string.IsNullOrEmpty(oneLine))
+            {
+                return oneLine;
+            }
+
+            const string prefix = "Cost: ";
+            if (!oneLine.StartsWith(prefix, StringComparison.Ordinal))
+            {
+                return oneLine;
+            }
+
+            string rest = oneLine.Substring(prefix.Length).Trim();
+            if (string.IsNullOrEmpty(rest))
+            {
+                return oneLine;
+            }
+
+            var lines = new StringBuilder(96);
+            lines.AppendLine("Cost:");
+            foreach (string part in rest.Split(new[] { ", " }, StringSplitOptions.RemoveEmptyEntries))
+            {
+                lines.AppendLine("• " + part.Trim());
+            }
+
+            return lines.ToString().TrimEnd();
         }
 
         static string ItemDisplayName(string prefab)

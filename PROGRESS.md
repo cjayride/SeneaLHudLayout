@@ -1,5 +1,9 @@
 # Progress - SeneaLHudLayout
 
+## 1.5.81 — shipped (SeneaL Rebirth/Prestige confirm copy)
+
+- `SkillsConfirmMessages.cs`, `SeneaLRebirthCostHint.AskPrefix`, `[Skills] ShowRebirthCostInDialog`; zip `dist\cjayride-SeneaLHudLayout-1.5.81.zip`; tag `v1.5.81`.
+
 ## 1.5.80 — shipped (SeneaL Rebirth cost hint)
 
 - `SeneaLRebirthCostHint.cs`; `[Skills] ShowRebirthCost`; zip `dist\cjayride-SeneaLHudLayout-1.5.80.zip`; tag `v1.5.80`.
