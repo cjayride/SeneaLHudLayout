@@ -5,6 +5,7 @@
     "description": "Rearranges SeneaL UI HUD: hotbar, XP bars, ship hull health, SeneaL skills Rebirth/Prestige confirm copy and optional cost hint, quiver mesh toggle, optional one-row inventory (MergeSlotRows).",
     "dependencies": [
         "denikson-BepInExPack_Valheim-5.4.2360",
+        "ValheimModding-Jotunn-2.30.3",
         "seneaL-SeneaL_UI-1.2.8"
     ]
 }

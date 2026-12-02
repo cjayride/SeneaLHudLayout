@@ -3,6 +3,7 @@
 ## 1.5.82
 
 - **Skill re-spend after death** (`FixSkillRespendAfterDeath`) now runs with **SkillsToPayBills** + SkillsReworked. Still works with the old Tenacity plugin if that is installed instead.
+- Thunderstore dependency: **ValheimModding-Jotunn-2.30.3** (pack alignment; no runtime Jotunn requirement in the DLL).
 
 ## 1.5.81
 
