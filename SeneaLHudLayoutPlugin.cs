@@ -31,6 +31,7 @@ namespace SeneaLHudLayout
     [BepInDependency("com.grillspett.itemdrawers", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("M2Valheim.SkillsReworked", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("M2Valheim.TalentTree", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("cjayride.skillstopaybills", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("org.bepinex.plugins.tenacity", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("com.maxsch.valheim.vnei", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("org.bepinex.plugins.creaturelevelcontrol", BepInDependency.DependencyFlags.SoftDependency)]
@@ -41,7 +42,7 @@ namespace SeneaLHudLayout
     {
         public const string NAME = "SeneaL HUD Layout";
         public const string GUID = "cjayride.SeneaLHudLayout";
-        public const string VERSION = "1.5.81";
+        public const string VERSION = "1.5.82";
         const string SkillsReworkedGuid = "M2Valheim.SkillsReworked";
 
         public static bool SkillsReworkedLoaded()
@@ -692,7 +693,7 @@ namespace SeneaLHudLayout
             bool fixSkillRespendDefault = ConfigDefault(
                 Config, "Character Window", "FixSkillRespendAfterDeath", "Character", "FixSkillRespendAfterDeath", true);
             FixSkillRespendAfterDeath = Config.Bind("Character Window", "FixSkillRespendAfterDeath", fixSkillRespendDefault,
-                "Let you spend points again in a skill that lost a partial level on death, such as Tenacity going from 30 to 29.1. Fractional levels are rounded down when the Skills window opens. Only works when both Smoothbrain Tenacity and SkillsReworked are installed. Otherwise it does nothing.");
+                "Let you spend points again in a skill that lost a partial level on death, such as Tenacity going from 30 to 29.1. Fractional levels are rounded down when the Skills window opens. Needs SkillsReworked plus SkillsToPayBills (or the old Tenacity plugin). Otherwise it does nothing.");
             ShowRebirthCost = Config.Bind("Skills", "ShowRebirthCost", false,
                 "Show Rebirth cost beside the Rebirth button on SeneaL's skills window. Off by default (overlaps Prestige); use ShowRebirthCostInDialog instead. Client-only.");
             ShowRebirthCostInDialog = Config.Bind("Skills", "ShowRebirthCostInDialog", true,

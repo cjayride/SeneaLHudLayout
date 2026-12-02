@@ -1,5 +1,10 @@
 # Progress - SeneaLHudLayout
 
+## 1.5.82 — SkillsToPayBills respend gate
+
+- `SkillRespendFix` loads with `cjayride.skillstopaybills` + SkillsReworked (still accepts old Tenacity GUID).
+- Rounds STPB `SkillRegistry` Defs/DeathLoss skill types, plus Smoothbrain `SkillManager.Skill` if present.
+
 ## 1.5.81 — shipped (SeneaL Rebirth/Prestige confirm copy)
 
 - `SkillsConfirmMessages.cs`, `SeneaLRebirthCostHint.AskPrefix`, `[Skills] ShowRebirthCostInDialog`; zip `dist\cjayride-SeneaLHudLayout-1.5.81.zip`; tag `v1.5.81`.

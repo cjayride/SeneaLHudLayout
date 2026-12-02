@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.82
+
+- **Skill re-spend after death** (`FixSkillRespendAfterDeath`) now runs with **SkillsToPayBills** + SkillsReworked. Still works with the old Tenacity plugin if that is installed instead.
+
 ## 1.5.81
 
 - **SeneaL Rebirth and Prestige confirm copy.** Yes/No dialogs spell out what changes (refund active skills, keep talents/prestige, etc.) and list configured costs from Skills Reworked server cfg. Prestige dialog includes the next rank and Fader trophy cost.
