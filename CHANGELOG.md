@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.5.87
+
+- **FIX:** Active/Passive tab labels visible again (no per-frame text drift). Skills window height locks for the session; expanding categories scrolls instead of growing the dialog.
+
+## 1.5.86
+
+- SkillsReworked **Passive** tab keeps the Active window size and scrolls overflow. Tab labels sit 2px higher off the button edge.
+
+## 1.5.85
+
+- SkillsReworked tabs labeled **Active** / **Passive** (no raw tokens). Tighter gap above Apply/Rebirth; extra pad under the XP bar. Window height follows the skill list instead of leaving empty space.
+
+## 1.5.84
+
+- **FIX: SkillsReworked Active/Passive tabs now attach** to SeneaL's dialog (`Panel` is a field, not a property). Window is taller (max ~980px) so extra active categories fit without as much scrolling.
+
+## 1.5.83
+
+- **SkillsReworked Active / Passive tabs** on SeneaL's skills window. Latest SkillsReworked mixes both categories in one list; with `[Skills] SplitActivePassiveTabs` (default **on**) the window has **Active** (default) and **Passive** tabs under the level XP bar, styled like SeneaL gold buttons.
+
 ## 1.5.82
 
 - **Skill re-spend after death** (`FixSkillRespendAfterDeath`) now runs with **SkillsToPayBills** + SkillsReworked. Still works with the old Tenacity plugin if that is installed instead.

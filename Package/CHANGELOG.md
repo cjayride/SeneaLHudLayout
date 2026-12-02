@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.87
+
+- **SkillsReworked Active / Passive tabs** on SeneaL's skills window (`[Skills] SplitActivePassiveTabs`, default on). Tabs under the level XP bar; fixed window height per session with scroll for long lists.
+
 ## 1.5.82
 
 - **Skill re-spend after death** (`FixSkillRespendAfterDeath`) now runs with **SkillsToPayBills** + SkillsReworked. Still works with the old Tenacity plugin if that is installed instead.

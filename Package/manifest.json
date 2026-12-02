@@ -1,8 +1,8 @@
 {
     "name": "SeneaLHudLayout",
-    "version_number": "1.5.82",
+    "version_number": "1.5.87",
     "website_url": "https://discord.gg/cjayride",
-    "description": "Rearranges SeneaL UI HUD: hotbar, XP bars, ship hull health, SeneaL skills Rebirth/Prestige confirm copy and optional cost hint, quiver mesh toggle, optional one-row inventory (MergeSlotRows).",
+    "description": "Rearranges SeneaL UI HUD: hotbar, XP bars, SkillsReworked Active/Passive skill tabs, ship hull health, SeneaL Rebirth/Prestige confirm copy, quiver mesh toggle.",
     "dependencies": [
         "denikson-BepInExPack_Valheim-5.4.2360",
         "ValheimModding-Jotunn-2.30.3",

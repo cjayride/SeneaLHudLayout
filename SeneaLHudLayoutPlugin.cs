@@ -42,7 +42,7 @@ namespace SeneaLHudLayout
     {
         public const string NAME = "SeneaL HUD Layout";
         public const string GUID = "cjayride.SeneaLHudLayout";
-        public const string VERSION = "1.5.82";
+        public const string VERSION = "1.5.87";
         const string SkillsReworkedGuid = "M2Valheim.SkillsReworked";
 
         public static bool SkillsReworkedLoaded()
@@ -208,6 +208,7 @@ namespace SeneaLHudLayout
         public static ConfigEntry<bool> FixSkillRespendAfterDeath;
         public static ConfigEntry<bool> ShowRebirthCost;
         public static ConfigEntry<bool> ShowRebirthCostInDialog;
+        public static ConfigEntry<bool> SplitSkillsReworkedTabs;
         public static ConfigEntry<bool> ShowLevelFoodBar;
         public static ConfigEntry<bool> ShowSlotXpBar;
         public static ConfigEntry<float> ShowHotbarSlotsOffsetX;
@@ -699,6 +700,9 @@ namespace SeneaLHudLayout
             ShowRebirthCostInDialog = Config.Bind("Skills", "ShowRebirthCostInDialog", true,
                 "Append the Rebirth cost from server cfg to the Yes/No confirm dialog when you click Rebirth. Client-only.");
             ShowRebirthCost.SettingChanged += (_, __) => SeneaLRebirthCostHint.OnToggleChanged();
+            SplitSkillsReworkedTabs = Config.Bind("Skills", "SplitActivePassiveTabs", true,
+                "On SeneaL's SkillsReworked window, show Active and Passive tabs under the level XP bar so those skill lists are separate. Defaults to Active. Off restores one combined list. Client-only.");
+            SplitSkillsReworkedTabs.SettingChanged += (_, __) => SkillsReworkedTabs.OnToggleChanged();
             HideMinimapStats = Config.Bind("Minimap", "HideWindAndServerDay", true,
                 "Hide the wind and day/time pills under the minimap. The biome name on the map stays.");
             StatusMove = Config.Bind("Status Effects", "MoveToCorner", false,
@@ -820,6 +824,7 @@ namespace SeneaLHudLayout
             Safe("VanillaSkillsWindow", () => VanillaSkillsWindow.Apply(harmony));
             Safe("RebirthNotice", () => RebirthNotice.Apply(harmony));
             Safe("SeneaLRebirthCostHint", () => SeneaLRebirthCostHint.Apply(harmony));
+            Safe("SkillsReworkedTabs", () => SkillsReworkedTabs.Apply(harmony));
             Safe("KillXpNotice", () => KillXpNotice.Apply(harmony));
             Safe("EquipQueueMark", () => EquipQueueMark.Apply(harmony));
             Safe("WishboneKeySlot", () => WishboneKeySlot.Apply(harmony));

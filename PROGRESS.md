@@ -1,5 +1,37 @@
 # Progress - SeneaLHudLayout
 
+## 1.5.87 — shipped (SkillsReworked tabs)
+
+Goal: Active/Passive tabs on SeneaL SkillsReworked window; lock height; scroll overflow.
+- `SkillsReworkedTabs.cs`; `[Skills] SplitActivePassiveTabs` default on.
+- Zip: `dist\cjayride-SeneaLHudLayout-1.5.87.zip`; tag `v1.5.87`.
+- Pack: client beta `4.6.7`, cfg `SplitActivePassiveTabs = true`.
+
+## 1.5.86 — lock skills window size on Passive
+
+- Passive uses Active panel/list height; SetContentHeight keeps overflow scrollable.
+- Tab TMP margin/y +2px.
+- Gale 4.6.4 copy.
+
+## 1.5.85 — tab labels + tighter skills chrome
+
+- Labels hardcoded Active/Passive (Jotunn tokens were showing as M2_SR_TAB_*).
+- Window sizes to list content; Apply/Rebirth sit closer. +10px under XP bar.
+- Gale 4.6.4 copy.
+
+## 1.5.84 — tabs attach + taller skills window
+
+- Dialog.Panel is a public field; AccessTools.Property missed it so GoldButtons never spawned.
+- After RefreshSr: SetSize up to 980, list starts below the tab row.
+- Gale 4.6.4 copy for in-game retest.
+
+## 1.5.83 — SkillsReworked Active/Passive tabs
+
+Goal: SeneaL SkillsReworked window splits active vs passive skill lists.
+- `SkillsReworkedTabs.cs`: postfix `Sr.Kind` to hide the other category; GoldButton tabs under the XP bar.
+- Config `[Skills] SplitActivePassiveTabs` default on.
+- Gale test copy: `cjayride-beta_test_cjaycraft_ultimate_modpack-4.6.4`.
+
 ## 1.5.82 — SkillsToPayBills respend gate
 
 - `SkillRespendFix` loads with `cjayride.skillstopaybills` + SkillsReworked (still accepts old Tenacity GUID).
