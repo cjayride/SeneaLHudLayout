@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.88
+
+- **SeneaL F7 settings Reset guard (on by default).** `[General] DisableUiResetButton` greys out the footer Reset next to Close, blocks the wipe-all-settings click, and shows a small yellow one-line note to the left of the button (clear of the support-the-author links). Turn off in SeneaLHudLayout config to restore SeneaL's Reset.
+
 ## 1.5.87
 
 - **FIX:** Active/Passive tab labels visible again (no per-frame text drift). Skills window height locks for the session; expanding categories scrolls instead of growing the dialog.

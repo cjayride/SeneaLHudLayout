@@ -1,5 +1,12 @@
 # Progress - SeneaLHudLayout
 
+## 1.5.88 — shipped (SeneaL F7 Reset guard)
+
+Goal: prevent accidental SeneaL UI settings wipe via footer Reset on F7 settings.
+- `SenealUiResetGuard.cs`; `[General] DisableUiResetButton` default true.
+- Zip: `dist\cjayride-SeneaLHudLayout-1.5.88.zip`; tag `v1.5.88`.
+- Pack: client beta `4.6.9`, cfg `DisableUiResetButton = true`.
+
 ## 1.5.87 — shipped (SkillsReworked tabs)
 
 Goal: Active/Passive tabs on SeneaL SkillsReworked window; lock height; scroll overflow.

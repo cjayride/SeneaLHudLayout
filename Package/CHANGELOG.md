@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.88
+
+- **SeneaL F7 settings Reset guard (on by default).** `[General] DisableUiResetButton` greys out the footer Reset next to Close, blocks the wipe-all-settings click, and shows a small yellow one-line note to the left of the button (clear of the support-the-author links). Turn off in SeneaLHudLayout config to restore SeneaL's Reset.
+
 ## 1.5.87
 
 - **SkillsReworked Active / Passive tabs** on SeneaL's skills window (`[Skills] SplitActivePassiveTabs`, default on). Tabs under the level XP bar; fixed window height per session with scroll for long lists.

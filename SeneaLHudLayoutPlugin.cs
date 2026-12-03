@@ -42,7 +42,7 @@ namespace SeneaLHudLayout
     {
         public const string NAME = "SeneaL HUD Layout";
         public const string GUID = "cjayride.SeneaLHudLayout";
-        public const string VERSION = "1.5.87";
+        public const string VERSION = "1.5.88";
         const string SkillsReworkedGuid = "M2Valheim.SkillsReworked";
 
         public static bool SkillsReworkedLoaded()
@@ -126,6 +126,8 @@ namespace SeneaLHudLayout
             return owner == who;
         }
         public static ConfigEntry<bool> Enabled;
+        /// <summary>When true, SeneaL UI's F7 settings Reset button is inert and labelled.</summary>
+        public static ConfigEntry<bool> DisableSenealUiResetButton;
         public static ConfigEntry<bool> HotbarBottomLeft;
         public static ConfigEntry<float> HotbarBottomMargin;
         public static ConfigEntry<float> HotbarOffsetX;
@@ -310,6 +312,8 @@ namespace SeneaLHudLayout
 
             Enabled = Config.Bind("General", "Enabled", true,
                 "Apply the layout offsets below. Turn this off to restore SeneaL UI's own placement.");
+            DisableSenealUiResetButton = Config.Bind("General", "DisableUiResetButton", true,
+                "When on, the Reset button in SeneaL UI's F7 settings window is greyed out, does nothing when clicked, and shows a yellow note above it. That button wipes all SeneaL UI settings to defaults. Turn off to restore SeneaL's normal Reset. Client-only.");
             HotbarBottomLeft = Config.Bind("Hotbar", "BottomLeft", true,
                 "Move the hotbar, action slots, and food quick slots to the bottom left. They are drawn at the top left by SeneaL UI.");
             HotbarBottomMargin = Config.Bind("Hotbar", "BottomMargin", 16f,
@@ -832,6 +836,7 @@ namespace SeneaLHudLayout
             Safe("QuiverMeshToggle", () => QuiverMeshToggle.Apply(harmony));
             Safe("BackpackMeshToggle", () => BackpackMeshToggle.Apply(harmony));
             Safe("EpicLootShardWindow", () => EpicLootShardWindow.Apply(harmony));
+            Safe("SenealUiResetGuard", () => SenealUiResetGuard.Apply(harmony));
             Logger.LogInfo("SeneaL HUD Layout loaded. Offsets apply once you are in a world with SeneaL UI.");
         }
 
