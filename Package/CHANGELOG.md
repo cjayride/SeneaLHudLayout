@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.89
+
+- Rebirth confirm: Talent Tree resets (Talent Pace 1.4.17).
+
 ## 1.5.88
 
 - **SeneaL F7 settings Reset guard (on by default).** `[General] DisableUiResetButton` greys out the footer Reset next to Close, blocks the wipe-all-settings click, and shows a small yellow one-line note to the left of the button (clear of the support-the-author links). Turn off in SeneaLHudLayout config to restore SeneaL's Reset.

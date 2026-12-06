@@ -1,6 +1,6 @@
 {
     "name": "SeneaLHudLayout",
-    "version_number": "1.5.88",
+    "version_number": "1.5.89",
     "website_url": "https://discord.gg/cjayride",
     "description": "Rearranges SeneaL UI HUD: hotbar, XP bars, SkillsReworked Active/Passive skill tabs, ship hull health, SeneaL Rebirth/Prestige confirm copy, quiver mesh toggle.",
     "dependencies": [
